@@ -1,7 +1,7 @@
 #exclude detail       
 
 
-SELECT /* SELECTCPUMEMINFO */ A.INSTANCE_ID
+        SELECT /* SELECTCPUMEMINFO */ A.INSTANCE_ID
         , C.COLLECT_DT AS REG_DATE
         , CASE WHEN C.USER_UTIL_RATE + C.NICE_UTIL_RATE + C.SYS_UTIL_RATE + C.WAIT_UTIL_RATE > 100 THEN 100 ELSE C.USER_UTIL_RATE + C.NICE_UTIL_RATE + C.SYS_UTIL_RATE + C.WAIT_UTIL_RATE END AS CPU_MAIN                                          --PT_03_03_001, PT_04_02_001(AVG)
         , 0 as CPU_LOGICAL_ID                                                                                                                --PT_04_02_001
@@ -41,6 +41,7 @@ SELECT /* SELECTCPUMEMINFO */ A.INSTANCE_ID
           AND A.INSTANCE_ID = B.INSTANCE_ID
           AND B.RSC_REG_SEQ = C.RSC_REG_SEQ
           AND C.RSC_REG_SEQ = E.RSC_REG_SEQ
+          
           
 #include detail       
           
