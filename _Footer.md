@@ -1,4 +1,4 @@
---exclude detail       
+#exclude detail       
 
 
 SELECT /* SELECTCPUMEMINFO */ A.INSTANCE_ID
@@ -42,7 +42,7 @@ SELECT /* SELECTCPUMEMINFO */ A.INSTANCE_ID
           AND B.RSC_REG_SEQ = C.RSC_REG_SEQ
           AND C.RSC_REG_SEQ = E.RSC_REG_SEQ
           
---include detail       
+#include detail       
           
                   SELECT /* SELECTCPUMEMINFO */ A.INSTANCE_ID
         , C.COLLECT_DT AS REG_DATE
