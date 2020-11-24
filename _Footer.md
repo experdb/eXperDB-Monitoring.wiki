@@ -245,3 +245,44 @@ WITH PGSTA AS (SELECT INSTANCE_ID FROM TB_INSTANCE_INFO WHERE instance_id IN (1,
           AND Q.QUERYID = BACKEND.QUERYID 
 		  AND ELAPSED_TIME >= 0  
 		  order by instance_id, rnum
+
+
+
+
+------------------------SELECTREPLICATIONCURR 
+
+-- 
+
+   		WITH MAXS AS (
+		      SELECT INSTANCE_ID, MAX(REPL_REG_SEQ) REPL_REG_SEQ, MAX(COLLECT_DT) COLLECT_DT  FROM TB_REPLICATION_INFO 
+		       WHERE REG_DATE = TO_CHAR(NOW(),'YYYYMMDD')
+		         --AND INSTANCE_ID IN ({0})
+		         AND COLLECT_DT >= (now() - ((5000/500)::varchar)::INTERVAL) 
+		       GROUP BY INSTANCE_ID
+		    )
+	    , MAXR AS
+		    (
+		      SELECT /* SELECTREPLICATIONCURR */ 
+                   B.INSTANCE_ID,
+                   C.REPL_INSTANCE_ID,
+                   B.COLLECT_DT COLLECT_DT,
+                   C.REPLAY_LAG REPLAY_LAG,
+                   B.REPL_REG_SEQ REPL_REG_SEQ,
+                   --C.REPL_REG_SEQ,
+                   (C.REPLAY_LAG_SIZE / 1024 / 1024) AS REPLAY_LAG_SIZE
+            FROM TB_INSTANCE_INFO A, MAXS B JOIN TB_REPLICATION_LAG_INFO C 
+          								          ON B.INSTANCE_ID = C.INSTANCE_ID  
+          								         AND B.REPL_REG_SEQ = C.REPL_REG_SEQ
+           WHERE C.reg_date = TO_CHAR(NOW(),'YYYYMMDD')
+              and A.INSTANCE_ID = B.INSTANCE_ID
+             AND A.COLLECT_YN = 'Y'
+             AND A.DELETE_YN = 'N'
+           ORDER BY B.INSTANCE_ID, REPL_REG_SEQ        
+           )
+        SELECT A.INSTANCE_ID INSTANCE_ID,
+             A.COLLECT_DT COLLECT_DT,
+             B.REPLAY_LAG REPLAY_LAG,
+             A.REPL_REG_SEQ REPL_REG_SEQ,
+             B.REPLAY_LAG_SIZE
+         FROM MAXS A LEFT OUTER JOIN MAXR B
+           ON A.INSTANCE_ID = B.REPL_INSTANCE_ID
