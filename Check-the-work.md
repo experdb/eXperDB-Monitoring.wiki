@@ -14,6 +14,7 @@ create table tb_query_info (
 ) partition by list (reg_date);
 
 create table tb_query_info_20201210 partition of tb_query_info for values in ('20201210');
+
 alter table only tb_query_info_20201210 add constraint pk_tb_query_info_20201210 primary key (reg_date,instance_id, dbid, userid, queryid);
 
 experdbma.sh 비교
