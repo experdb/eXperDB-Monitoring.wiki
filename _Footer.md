@@ -292,7 +292,8 @@ to
 
 
 
----------------\        
+---------------\       
+ 
  SELECT /* SELECTLOCKINFOACCUM */ 
 	         MAX(C.COLLECT_DT) AS REG_DATE
 	        ,DB_NAME          
@@ -318,3 +319,4 @@ to
           AND A.DELETE_YN = 'N'
        GROUP BY A.INSTANCE_ID, B.REG_DATE, DB_NAME, BLOCKING_USER, XACT_START, blocking_pid, BLOCKING_QUERY, BLOCKED_USER, blocked_pid, BLOCKED_QUERY, LOCK_MODE, QUERY_START, ORDER_NO
        ORDER BY B.REG_DATE, DB_NAME, blocking_pid, ORDER_NO, XACT_START  LIMIT 1000;
+
