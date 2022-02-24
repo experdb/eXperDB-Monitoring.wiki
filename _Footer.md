@@ -323,7 +323,7 @@ to
 
 ----------------------------------------------------------------------------------------
 
-WITH  TEMP_MAX_SEQ AS ( 
+#   WITH  TEMP_MAX_SEQ AS ( 
 	      SELECT A.INSTANCE_ID, MAX(A.REPL_REG_SEQ) MAX_REG_SEQ, ha_role 
 	      FROM   TB_REPLICATION_INFO A 
 	      WHERE  A.REG_DATE    = TO_CHAR(NOW(), 'YYYYMMDD')
@@ -361,7 +361,10 @@ WITH  TEMP_MAX_SEQ AS (
                   AND B.REG_DATE = TO_CHAR(NOW(), 'YYYYMMDD')
 		          AND B.HCHK_REG_SEQ = (SELECT MAX(X.HCHK_REG_SEQ) FROM TB_HCHK_COLLECT_INFO X WHERE X.REG_DATE = TO_CHAR(NOW(), 'YYYYMMDD'))
       		 , TEMP_MAX_SEQ D
-      WHERE B.INSTANCE_ID IN (1)
---      ORDER BY A.INSTANCE_ID; 
+      WHERE B.INSTANCE_ID IN (1);
+
       
-     select * from tb_hchk_thrd_list thtl where instance_id = 1
+     select instance_id,hchk_name,unit,is_higher,warning_threshold,critical_threshold,fixed_threshold from tb_hchk_thrd_list thtl where instance_id = 1
+
+
+
