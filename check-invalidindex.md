@@ -1,7 +1,6 @@
 # #invalidindex
 
-#   query
-   \WITH TEMP_MAX_SEQ AS ( 
+#   WITH TEMP_MAX_SEQ AS ( 
 		  SELECT A.INSTANCE_ID, MAX(A.REPL_REG_SEQ) MAX_REG_SEQ, ha_role 
 		  FROM	 TB_REPLICATION_INFO A 
 		  WHERE	 A.REG_DATE	   = TO_CHAR(NOW(), 'YYYYMMDD')
