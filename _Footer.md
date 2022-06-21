@@ -435,3 +435,33 @@ SELECT
 FROM    pg_stat_progress_vacuum p
 JOIN    pg_stat_activity a using (pid)
 ORDER BY now() - a.xact_start DESC;
+
+
+
+
+------------------
+
+			 WITH IST AS (SELECT * FROM TB_INSTANCE_INFO WHERE COLLECT_YN = 'Y' AND DELETE_YN='N' AND INSTANCE_ID = 42)
+				 ,TTE AS (
+					SELECT O.INSTANCE_ID, O.REG_DATE, O.OBJT_REG_SEQ, CAST(MAX(T.MAXAGE) AS REAL) M1, MAX(T.COLLECT_DT) COLLECT_DT, relid
+					  FROM IST,
+					  	   TB_OBJT_COLLECT_INFO O,
+					  	   TB_TABLE_EXT_INFO T
+					 WHERE O.REG_DATE='20220621'
+					   and O.REG_DATE=T.reg_date					   
+					   --AND O.OBJT_REG_SEQ = 2583
+					   AND O.OBJT_REG_SEQ = (SELECT MAX(X.OBJT_REG_SEQ) FROM TB_OBJT_COLLECT_INFO X WHERE X.REG_DATE = TO_CHAR(NOW(), 'YYYYMMDD') AND X.INSTANCE_ID=O.INSTANCE_ID )
+					   AND O.OBJT_REG_SEQ = T.OBJT_REG_SEQ
+					   AND O.INSTANCE_ID = IST.INSTANCE_ID
+					 GROUP BY O.REG_DATE,O.OBJT_REG_SEQ,O.INSTANCE_ID, relid
+					 order by m1 desc
+					 limit 1
+					)
+				SELECT DB_NAME, M1::NUMERIC(12,0) FROZENMAXAGE, TTE.COLLECT_DT
+				 FROM TTE, TB_TABLE_INFO TTI
+				 WHERE TTE.REG_DATE = TTI.REG_DATE
+				   AND TTE.OBJT_REG_SEQ = TTI.OBJT_REG_SEQ
+				   and tte.relid = tti.relid				   
+				   LIMIT 1
+
+------------
