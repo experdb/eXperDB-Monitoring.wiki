@@ -465,3 +465,26 @@ ORDER BY now() - a.xact_start DESC;
 				   LIMIT 1
 
 ------------
+
+
+create table svc_mntg_alarm (
+    alarm_id                      varchar(5)  not null ,
+    alarm_prop                    varchar(2000)  not null ,
+    alarm_val                     varchar(2000)  not null ,
+    alarm_cntt                    varchar(2000) ,
+    occ_dts                       timestamp with time zone
+);
+
+COMMENT ON column svc_mntg_alarm.alarm_id    IS '알람ID'        ;
+COMMENT ON column svc_mntg_alarm.alarm_prop  IS '알람항목'    ;
+COMMENT ON column svc_mntg_alarm.alarm_val   IS '알람값'        ;
+COMMENT ON column svc_mntg_alarm.alarm_cntt  IS '알람내용'    ;
+COMMENT ON column svc_mntg_alarm.occ_dts     IS '발생일시'    ;
+COMMENT ON TABLE svc_mntg_alarm     IS '서비스모니터링알람'    ;
+
+alter table svc_mntg_alarm
+ add constraint svc_mntg_alarm_pk primary key (alarm_id);
+
+
+
+---------------------------------------
